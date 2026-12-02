@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work — AI Ads, Personalization &amp; Agents at Amazon and Orcana.AI · Basanti Nashine</title>
-<meta name="description" content="Selected work by Basanti Nashine: AI-written search ads, personalization and AI agents at Amazon, and Marketing Mix and Next Best Engagement agents at Orcana.AI.">
+<meta name="description" content="Selected work by Basanti Nashine: AI-written search ads, personalization, campaign agents and AI image generation at Amazon, and Marketing Mix and Next Best Engagement agents at Orcana.AI.">
 <link rel="canonical" href="https://basantinashine-dotcom.github.io/work/">
 <meta property="og:title" content="Work · Basanti Nashine">
-<meta property="og:description" content="AI-written search ads, personalization and AI agents at Amazon, and Marketing Mix and Next Best Engagement agents at Orcana.AI.">
+<meta property="og:description" content="AI-written search ads, personalization, campaign agents and AI image generation at Amazon, and Marketing Mix and Next Best Engagement agents at Orcana.AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://basantinashine-dotcom.github.io/work/">
 <meta property="og:image" content="https://basantinashine-dotcom.github.io/photo-1200.jpg">
@@ -58,34 +58,45 @@
     <article class="entry" id="search-ads">
       <div class="entry-head"><h2>Search ads written for every keyword</h2><span class="mono">Amazon</span></div>
       <dl class="case">
-        <div><dt>Customer problem</dt><dd>Amazon’s Google search ads came from generic category templates, so a shopper with a specific search saw a vague ad.</dd></div>
-        <div><dt>Product thesis</dt><dd>An ad written for each keyword, grounded in what Amazon actually offers for that search, would be more relevant and earn more clicks.</dd></div>
-        <div><dt>My role and decisions</dt><dd>I led ten engineers and four applied scientists. We grounded every ad in Amazon’s own search results and product details, and treated trust as the harder problem: to run AI-written ads across millions of variants, we needed an evaluation system that judged them the way a person would.</dd></div>
-        <div><dt>Technical and evaluation approach</dt><dd>Each ad was generated from the keyword’s search results and product details. The evaluation system checked every ad for relevance, factual accuracy and policy compliance, and agreed with human-labeled examples 99% of the time.</dd></div>
-        <div><dt>Launch and iteration</dt><dd>We tested the new ads against the template ads in a US A/B test.</dd></div>
-        <div><dt>Results and lessons</dt><dd>Click-through rose 11.75%, the biggest improvement any one product had driven. Writing the ads was the easy part; earning trust in them was the work. An evaluation that agrees with people is what lets AI-written content scale.</dd></div>
+        <div><dt>Customer problem</dt><dd>Amazon advertised on Google against millions of keywords using generic category templates, so a shopper with a specific search saw a vague ad. Writing a relevant ad by hand for every keyword wasn’t possible.</dd></div>
+        <div><dt>Product thesis</dt><dd>Ads generated for each keyword and grounded in Amazon’s own retail context would be more relevant and earn more clicks, as long as we could also make them safe and affordable to run at scale.</dd></div>
+        <div><dt>My role and decisions</dt><dd>I led the zero-to-one product with a team of ten engineers and four applied scientists. Our first A/B test showed little lift, and leadership wanted to stop building our own system. I went back to the results: the stronger ads had clearer calls to action, the keyword in the copy and a consistent brand presence, and some weak ones got the context wrong, like confusing Stanley drinkware with the hockey trophy. I turned those patterns into explicit generation rules and asked for one more test, with an agreed point at which we would stop.</dd></div>
+        <div><dt>Technical and evaluation approach</dt><dd>Each ad was grounded in Amazon’s retail context; for ambiguous keywords, we trusted existing keyword-to-product signals over semantic similarity alone. No one could review every ad, so evaluation became part of the product: rule checks for objective requirements, like calls to action and misleading sale claims, and an LLM judge, given real product details, for relevance. We calibrated the judge against a human-labeled benchmark of 150,000 generated ads across 10,000 keywords, chose the balance between letting bad ads through and rejecting good ones, and kept auditing it against human review.</dd></div>
+        <div><dt>Launch and iteration</dt><dd>The second A/B test beat the template ads, and we took the system to production on Google. Then we made it affordable to run: we sent only the product details each ad needed, replaced repeated model checks with simple filters where they were enough, and generated ads first for the keywords with the most expected value. That became the playbook for expanding to more marketing channels with the channel teams.</dd></div>
+        <div><dt>Results and lessons</dt><dd>Click-through rose 11.7% against the template ads, the biggest improvement any one product had driven. A generative AI demo becomes a product only when relevance, safety, cost and ownership all work. And pushing on after a weak result needs a testable hypothesis and a point at which you’d stop.</dd></div>
       </dl>
     </article>
     <article class="entry" id="personalization">
       <div class="entry-head"><h2>Remembering why a shopper came</h2><span class="mono">Amazon</span></div>
       <dl class="case">
-        <div><dt>Customer problem</dt><dd>Shoppers often reach Amazon from an ad or a search result somewhere else, but Amazon’s ranking and recommendations didn’t use what brought them there.</dd></div>
-        <div><dt>Product thesis</dt><dd>Carrying that outside context into ranking and recommendations would show shoppers what they came for, and convert more of that traffic.</dd></div>
-        <div><dt>My role and decisions</dt><dd>I wrote the case for it, won VP and SVP buy-in across five organizations, and aligned 20+ partner teams behind one roadmap.</dd></div>
-        <div><dt>Technical and evaluation approach</dt><dd>A platform that passes the outside context to Amazon’s ranking and recommendation systems, measured with A/B tests on that traffic.</dd></div>
-        <div><dt>Launch and iteration</dt><dd>I launched the platform with those partner teams.</dd></div>
-        <div><dt>Results and lessons</dt><dd>In A/B tests, conversion from that traffic rose 16%, adding $430M in incremental revenue. At this scale, much of the product work is alignment: one clear case, and one roadmap across many teams.</dd></div>
+        <div><dt>Customer problem</dt><dd>Shoppers reach Amazon from ads, search results and social posts elsewhere, each with a different intent. But someone browsing inspiring social content landed on the same transactional product page as someone who had searched for a specific item. The reason they came was lost.</dd></div>
+        <div><dt>Product thesis</dt><dd>Carrying that outside context onto the page, and personalizing what already works instead of replacing it, would show shoppers what they came for and convert more of that traffic.</dd></div>
+        <div><dt>My role and decisions</dt><dd>I tested before building a platform, because the product page was already highly optimized and easy to make worse. To scale it, no single team could justify the integration cost on its own, even though everyone agreed the problem was real. So I made the business case across the whole marketing portfolio and took it to the executive who owned those channels: fund a shared service once, centrally, and have each channel fund its own integration. I won VP and SVP buy-in across five organizations and aligned 20+ partner teams behind one roadmap.</dd></div>
+        <div><dt>Technical and evaluation approach</dt><dd>Separate, more inspiring landing pages didn’t convert as well as the product page. So we kept the product page and ran a series of A/B tests that passed individual acquisition signals into it. They consistently showed that shoppers from different channels behave differently. When engineering pushed back that slot-by-slot integrations were eating capacity, we redesigned around one central model integration that channel teams onboard to.</dd></div>
+        <div><dt>Launch and iteration</dt><dd>We launched incrementally, a channel at a time, on the shared platform. Integrations became much faster, because each new channel reused the same service instead of building its own.</dd></div>
+        <div><dt>Results and lessons</dt><dd>In A/B tests, conversion from that traffic rose 16%, adding $430M in incremental revenue. Prove the signal matters, then decide which experience should respond, and only then build the platform. When every team has a good reason to say no, change how the work is funded instead of pushing harder.</dd></div>
       </dl>
     </article>
     <article class="entry" id="advertiser-agents">
-      <div class="entry-head"><h2>Agents that do the busywork for advertisers</h2><span class="mono">Amazon</span></div>
+      <div class="entry-head"><h2>Agents that do the busywork of campaign setup</h2><span class="mono">Amazon</span></div>
       <dl class="case">
-        <div><dt>Customer problem</dt><dd>Seasonal campaigns take a lot of manual setup, so advertisers launched them less often.</dd></div>
-        <div><dt>Product thesis</dt><dd>An agent that finds keywords, drafts headlines and analyzes performance would let advertisers launch campaigns more often, with less work.</dd></div>
-        <div><dt>My role and decisions</dt><dd>My team built SmartCampaign, the agent. Teams across Amazon Ads were each building their own agent plumbing, so I defined one shared framework instead.</dd></div>
-        <div><dt>Technical and evaluation approach</dt><dd>The framework builds in permissions, approvals and explanations of what the agent did, so every team’s agent gets the same guardrails.</dd></div>
-        <div><dt>Launch and iteration</dt><dd>SmartCampaign launched for advertisers, and 22 teams adopted the framework.</dd></div>
-        <div><dt>Results and lessons</dt><dd>Setup completion rose 34%, and manual setup time fell 63%. The shared framework saved 260 engineering weeks. Building the guardrails once, and sharing them, is faster and keeps every agent accountable in the same way.</dd></div>
+        <div><dt>Customer problem</dt><dd>Amazon’s marketers spent up to about ten days setting up each campaign on channels like Google and Pinterest: researching keywords, pulling performance data, mapping landing pages and preparing each channel’s files. That slowed how fast they could act on seasonal or emerging demand.</dd></div>
+        <div><dt>Product thesis</dt><dd>An AI assistant that takes on the slowest, most error-prone steps, while marketers keep control of strategy and spend, would let them launch campaigns much faster.</dd></div>
+        <div><dt>My role and decisions</dt><dd>I owned the product: the workflow research, the scope, where AI should and shouldn’t be used, the approval model and the success measures. Mapping the work with marketers showed the biggest delays weren’t the flashy tasks but keyword research, joining data and building valid campaign files, so the first release focused there. I left low-pain steps manual, like uploading the finished file, and launched in an existing internal chat tool instead of building a new interface. Teams across Amazon Ads were also each building their own agent plumbing, so I defined one shared framework instead.</dd></div>
+        <div><dt>Technical and evaluation approach</dt><dd>Agents interpret the marketer’s goal and research keywords, grounded in past campaign and performance data. Deterministic code handles data joins, channel file formats and hard platform rules. Marketers review, edit and approve everything, because the output can affect ad spend. Quality is measured at four levels: keyword relevance, file and platform validity, what marketers accept, edit or reject, and the effect on effort and campaign results. The shared framework builds in permissions, approvals and explanations of what an agent did, so every team’s agent gets the same guardrails.</dd></div>
+        <div><dt>Launch and iteration</dt><dd>The first release covered the three bottleneck steps, and 22 teams adopted the shared framework. Marketers still approve every launch: the assistant has to earn more autonomy, and how much depends on the cost of getting it wrong.</dd></div>
+        <div><dt>Results and lessons</dt><dd>Campaign setup went from about ten days to three, and manual effort fell about 40% in the first version. The shared framework saved 260 engineering weeks. The biggest wins are often in the unglamorous parts of the work: start with where people actually spend their time, not where AI looks most impressive.</dd></div>
+      </dl>
+    </article>
+    <article class="entry" id="ai-images">
+      <div class="entry-head"><h2>AI images brands actually used</h2><span class="mono">Amazon</span></div>
+      <dl class="case">
+        <div><dt>Customer problem</dt><dd>Large brands already had strong creative teams and agencies. Agencies worried AI image generation would replace their work, and early users were frustrated with the results, so few brands used it.</dd></div>
+        <div><dt>Product thesis</dt><dd>Brands would use AI images for the campaigns their teams never get to, like small seasonal moments and fast-moving trends, if it were easy and their agencies shared in the extra work.</dd></div>
+        <div><dt>My role and decisions</dt><dd>I drove adoption. Instead of pitching AI as a replacement, I looked for the micro-seasons and trends brands were missing, and brought agencies in by turning those into extra campaigns they could run. When prompting guidance still left people making mistakes, I changed the product instead of writing more guidance.</dd></div>
+        <div><dt>Technical and evaluation approach</dt><dd>A guided brief replaced the blank prompt, and the product’s retail context was added automatically, so brands didn’t need to be good at prompting. We counted a brand as adopting when it launched at least one seasonal campaign with the tool.</dd></div>
+        <div><dt>Launch and iteration</dt><dd>We rolled it out with a selected cohort of 1,500 advertisers and their agencies over six months.</dd></div>
+        <div><dt>Results and lessons</dt><dd>Adoption tripled, from 4% to 12% of the cohort. Campaigns using AI-generated images had 5.3% higher return on ad spend than campaigns without them. AI’s best entry point is the work established teams can’t get to, and the people who might resist it should be the ones who benefit.</dd></div>
       </dl>
     </article>
     <article class="entry" id="marketing-mix">
@@ -100,14 +111,14 @@
       </dl>
     </article>
     <article class="entry" id="next-best-engagement">
-      <div class="entry-head"><h2>What should a marketer do next?</h2><span class="mono">Orcana.AI</span></div>
+      <div class="entry-head"><h2>Who should a sales rep contact next?</h2><span class="mono">Orcana.AI</span></div>
       <dl class="case">
-        <div><dt>Customer problem</dt><dd>Marketers have to choose the next outreach for each customer across many channels, and rule-based systems make that choice with fixed rules.</dd></div>
-        <div><dt>Product thesis</dt><dd>An agent that recommends a marketer’s next outreach across channels would beat fixed rules.</dd></div>
-        <div><dt>My role and decisions</dt><dd>I’m leading it at Orcana.AI, separate from the Marketing Mix agent. A key decision was to review the agent’s traces with an LLM, to find the failures that matter most.</dd></div>
-        <div><dt>Technical and evaluation approach</dt><dd>An LLM reviews agent traces and surfaces the most important failures; fixing them has raised the task success rate by 15%.</dd></div>
-        <div><dt>Launch and iteration</dt><dd>It’s in a pilot, and we keep improving it from what the trace reviews find.</dd></div>
-        <div><dt>Results and lessons</dt><dd>In the pilot, it delivered twice the revenue lift of traditional rule-based systems. Reading the traces, not just the outcomes, shows which failures are worth fixing first.</dd></div>
+        <div><dt>Customer problem</dt><dd>Pharmaceutical sales reps decide which healthcare professionals to engage, when, and through which channel, usually from static lists and fixed rules.</dd></div>
+        <div><dt>Product thesis</dt><dd>An agent that recommends each rep’s next engagement from real-time customer signals, inside the tools reps already use, would beat static lists and rule-based systems.</dd></div>
+        <div><dt>My role and decisions</dt><dd>I identified the opportunity and lead the product at Orcana.AI. The brand team worried reps already had too many tools, so I put the recommendations inside reps’ existing workflow, where they can accept or override them; that won business support. Our applied scientists rightly worried that one rep’s feedback shouldn’t change recommendations for everyone, so we designed for that from the start.</dd></div>
+        <div><dt>Technical and evaluation approach</dt><dd>The agent learns in two ways: a memory of each rep’s own preferences, and a separately validated path for improvements to the shared model. An LLM reviews the agent’s traces and surfaces the most important failures; fixing them has raised the task success rate by 15%.</dd></div>
+        <div><dt>Launch and iteration</dt><dd>In the pilot, daily use fell after the first week. Analytics didn’t show a clear cause, so I interviewed reps: they could override suggestions but had no proof the agent remembered what they’d told it. The memory worked; it just wasn’t visible. We made memory and feedback visible, so reps can see what the agent learned and why it suggests each next step.</dd></div>
+        <div><dt>Results and lessons</dt><dd>In the pilot, it delivered twice the revenue lift of traditional rule-based systems. Trust in AI is something users need to see, not just a technical capability. I now judge an AI system by whether people can understand and steer it, not only by whether it works.</dd></div>
       </dl>
     </article>
   </div>
