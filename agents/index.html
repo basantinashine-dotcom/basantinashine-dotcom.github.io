@@ -61,19 +61,21 @@
         <figcaption class="mono">Illustration with sample data: the plan you approve first</figcaption>
       </figure>
       <div class="entry-head"><h2>Eval Agent</h2><span class="mono">Agent</span></div>
-      <div class="facts">
-        <p><span class="tag">Problem</span>People building tool-using agents know they need evals and rarely have good ones. Existing tools run test cases and draw dashboards, but leave the hard parts to you: what to measure, how to test safely when tools act in the real world, and whether the eval would catch a regression.</p>
-        <p><span class="tag">Solution</span>Give it your agent’s repo. It runs your agent, writes an eval plan anyone can understand, gets your approval, builds the eval, proves the eval works, and runs it.</p>
-        <p class="stack"><span class="tag">Stack</span>Python&nbsp;· Claude&nbsp;Agent&nbsp;SDK</p>
-      </div>
-      <p>How it works:</p>
+      <p>The Eval Agent on this page automates the hardest parts of evaluating tool-using AI agents: figuring out what to test, safely mocking risky real-world actions, and verifying that the evaluation actually catches regressions.</p>
+      <p>Key details:</p>
       <ul class="points">
-        <li>Builds first, then looks: runs the agent on realistic tasks with risky tools swapped for fakes, and reads every step of every trace.</li>
-        <li>Turns objective rules into code checks, and subjective ones into yes/no LLM judges calibrated to about 20 of your labels.</li>
-        <li>Tests the eval itself before running it, so you know it catches real problems.</li>
-        <li>Nothing is built until you approve the plan, written simply enough for a <span class="nowrap">15-year-old</span> to follow.</li>
+        <li><b>Tech stack:</b> Python and the Claude&nbsp;Agent&nbsp;SDK.</li>
+        <li><b>Safe trace execution:</b> runs the target agent on realistic tasks with risky tools swapped out for fakes, inspecting every step of every trace before building.</li>
+        <li><b>Hybrid evaluation:</b> converts objective rules into deterministic code checks, and subjective criteria into binary (yes/no) LLM judges calibrated against about 20 human labels.</li>
+        <li><b>Meta-testing (mutation testing):</b> proves the eval works before running it, by planting intentional bugs to confirm the suite catches real regressions.</li>
+        <li><b>Human-in-the-loop approval:</b> generates a plain-language evaluation plan, written clearly enough for a <span class="nowrap">15-year-old</span> to follow, and waits for approval before building anything.</li>
       </ul>
-      <div class="links"><a href="eval-agent/">How to create this on your own →</a><a href="https://github.com/basantinashine-dotcom/eval-agent/blob/main/docs/prd.md">PRD ↗</a><a href="https://github.com/basantinashine-dotcom/eval-agent">Source ↗</a></div>
+      <p>Available resources on this page:</p>
+      <ul class="points">
+        <li><a href="eval-agent/">How to create this on your own →</a> A step-by-step guide to building a similar setup.</li>
+        <li><a href="https://github.com/basantinashine-dotcom/eval-agent/blob/main/docs/prd.md">PRD ↗</a> The product requirements document, detailing the architecture and design choices.</li>
+        <li><a href="https://github.com/basantinashine-dotcom/eval-agent">Source ↗</a> The underlying codebase for the agent.</li>
+      </ul>
     </article>
 
     <article class="entry" id="threads-agent">
