@@ -2,6 +2,19 @@
 
 The personal website of Basanti Nashine, Head of Product at Orcana.AI and former Principal PM-T at Amazon.
 
+**Live site: [basantinashine-dotcom.github.io](https://basantinashine-dotcom.github.io/)**
+
+## AI PM Playbooks
+
+Interactive guides, with calculators and animated figures:
+
+- [**Agentic Evals 101**](https://basantinashine-dotcom.github.io/agentic-evals-101/): a visual guide to evaluating AI agents
+- [**LLM-as-a-Judge**](https://basantinashine-dotcom.github.io/llm-as-a-judge/): judge biases and how to fix them, with a Cohen's kappa calculator
+- [**RAG Evals**](https://basantinashine-dotcom.github.io/rag-evals/): test retrieval and generation separately, with a retrieval-metrics calculator
+- [**Agent Guardrails**](https://basantinashine-dotcom.github.io/agent-guardrails/): three layers of defense, and when an agent should ask a human
+
+## How the site is built
+
 The site is four static pages, plus build guides for the agents and AI PM Playbooks guides, with one shared stylesheet, no build step and no dependencies. It uses the Geist fonts from Google Fonts and a cream color scheme for every visitor (there is no dark mode).
 
 | Page | File | What's on it |
